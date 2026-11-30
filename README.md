@@ -23,6 +23,16 @@ Add this action to your workflow after checking out your code:
     version-level: "patch" # Options: patch, minor, major
 ```
 
+## Customer setup
+
+This action pushes its version commit and tag as the **P6M Ybor GitHub App** (`p6m-ybor[bot]`).
+If the repository uses GitHub Rulesets that require pull requests or block direct pushes,
+add the app as a bypass entity first, or the push is rejected:
+
+- [Allow P6M Ybor Automation Through Rulesets](https://developer.p6m.dev/docs/setup/scm/github/p6m-ybor-ruleset-bypass)
+
+The calling workflow also needs `id-token: write` so the action can exchange its OIDC token for the app credential.
+
 ## Inputs
 
 | Input | Description | Required | Default |
@@ -52,6 +62,7 @@ on:
 
 permissions:
   contents: write # Required for pushing tags
+  id-token: write # Required for the P6M Ybor App token exchange
 
 jobs:
   build-and-release:
@@ -101,6 +112,7 @@ on:
 
 permissions:
   contents: write # Required for pushing tags
+  id-token: write # Required for the P6M Ybor App token exchange
 
 jobs:
   test-and-release:
@@ -169,6 +181,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
@@ -215,11 +228,12 @@ version = "1.0.0"
 
 ## Required Permissions
 
-This action requires write permissions to the repository contents to push commits and tags. Make sure to include the following permissions in your workflow:
+This action requires write permissions to the repository contents to push commits and tags, and `id-token: write` to exchange its OIDC token for the P6M Ybor App credential. Make sure to include the following permissions in your workflow:
 
 ```yaml
 permissions:
   contents: write
+  id-token: write
 ```
 
 ## How It Works
