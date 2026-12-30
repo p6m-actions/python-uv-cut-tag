@@ -247,3 +247,23 @@ permissions:
 4. **File Update**: UV automatically updates the pyproject.toml file with the new version
 5. **Git Operations**: Commits the version change and creates a new tag (e.g., `v1.0.1`)
 6. **Push**: Pushes both the commit and the new tag to the repository
+
+## Development
+
+The action's logic is `scripts/cut-tag.sh`, run by the bash steps of `action.yml`. Its proofs in
+`proofs/` run it with a fake `uv` on `PATH` against a scratch git origin, using
+[Prova](https://github.com/prova-rs/prova), so nothing is pushed anywhere real.
+
+The specification is `docs/design/cut-tag.md`. Each normative statement there carries a
+`<!-- claim: id -->` anchor, and each proof names the claims it proves with `covers`. The design
+documents are declared as Prova's spec source in `.prova/prova.toml`, which links the documents,
+the claims, and the proofs into one chain.
+
+From the repository root, use the following commands:
+
+- Run the proofs: `prova`
+- List claims that no proof covers: `prova owed`
+- List proofs that no claim backs: `prova specs backfill`
+
+When you change the action's behavior, update the design document first, then the proof that
+covers the claim, then the script. The `Proofs` workflow runs the proofs on every pull request.
